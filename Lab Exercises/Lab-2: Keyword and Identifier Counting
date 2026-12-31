@@ -1,0 +1,74 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char str[1000], token[100];
+    char keywords[10][10] = {
+        "int", "float", "char", "double", "if",
+        "else", "while", "for", "return", "void"
+    };
+
+    int i, j, k;
+    int keyword_count = 0, identifier_count = 0;
+
+    printf("Enter a C program:\n");
+
+    for (int line = 0; line < 6; line++)
+    {
+        fgets(str, sizeof(str), stdin);
+        i = 0;
+
+        while (str[i] != '\0')
+        {
+            if (isspace(str[i]))
+            {
+                i++;
+                continue;
+            }
+
+            if (isalpha(str[i]) || str[i] == '_')
+            {
+                j = 0;
+
+                while (isalnum(str[i]) || str[i] == '_')
+                    token[j++] = str[i++];
+
+                token[j] = '\0';
+
+                int found = 0;
+
+                for (k = 0; k < 10; k++)
+                {
+                    if (strcmp(token, keywords[k]) == 0)
+                    {
+                        found = 1;
+                        break;
+                    }
+                }
+
+                if (found)
+                {
+                    printf("Keyword: %s\n", token);
+                    keyword_count++;
+                }
+                else
+                {
+                    printf("Identifier: %s\n", token);
+                    identifier_count++;
+                }
+            }
+            else
+            {
+                i++;
+            }
+        }
+    }
+
+    printf("\nTotal Keywords = %d\n", keyword_count);
+    printf("Total Identifiers = %d\n", identifier_count);
+
+    return 0;
+}
