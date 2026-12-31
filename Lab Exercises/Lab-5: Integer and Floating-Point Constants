@@ -1,0 +1,54 @@
+
+#include <stdio.h>
+#include <ctype.h>
+
+int main()
+{
+    char str[200];
+    int i, start, line;
+    int integer_count = 0, float_count = 0;
+
+    printf("Enter an expression:\n");
+
+    for (line = 0; line < 3; line++)
+    {
+        fgets(str, sizeof(str), stdin);
+        i = 0;
+
+        while (str[i] != '\0')
+        {
+            if (isdigit(str[i]))
+            {
+                start = i;
+                int is_float = 0;
+
+                while (isdigit(str[i]) || str[i] == '.')
+                {
+                    if (str[i] == '.')
+                        is_float = 1;
+                    i++;
+                }
+
+                if (is_float)
+                {
+                    printf("Floating-point Constant: ");
+                    printf("%.*s\n", i - start, str + start);
+                    float_count++;
+                }
+                else
+                {
+                    printf("Integer Constant: ");
+                    printf("%.*s\n", i - start, str + start);
+                    integer_count++;
+                }
+            }
+            else
+                i++;
+        }
+    }
+
+    printf("\nTotal Integer Constants = %d\n", integer_count);
+    printf("Total Floating-point Constants = %d\n", float_count);
+
+    return 0;
+}
