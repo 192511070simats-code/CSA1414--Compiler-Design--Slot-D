@@ -1,0 +1,59 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char str[1000], token[100];
+    int i, j, count = 0, line;
+
+    printf("Enter a C statement:\n");
+
+    for (line = 0; line < 2; line++)
+    {
+        fgets(str, sizeof(str), stdin);
+        i = 0;
+
+        while (str[i] != '\0')
+        {
+            if (isspace(str[i]))
+            {
+                i++;
+                continue;
+            }
+
+            if (str[i] == '/' && str[i+1] == '/')
+                break;
+
+            j = 0;
+
+            if (isalpha(str[i]) || str[i] == '_')
+            {
+                while (isalnum(str[i]) || str[i] == '_')
+                    token[j++] = str[i++];
+                token[j] = '\0';
+                printf("%s - Identifier/Keyword\n", token);
+            }
+            else if (isdigit(str[i]))
+            {
+                while (isdigit(str[i]))
+                    token[j++] = str[i++];
+                token[j] = '\0';
+                printf("%s - Number\n", token);
+            }
+            else
+            {
+                token[j++] = str[i++];
+                token[j] = '\0';
+                printf("%s - Operator/Symbol\n", token);
+            }
+
+            count++;
+        }
+    }
+
+    printf("Total number of tokens = %d\n", count);
+
+    return 0;
+}
