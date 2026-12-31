@@ -1,0 +1,33 @@
+
+#include <stdio.h>
+
+int main()
+{
+    char str[200];
+    int i, line;
+    int count = 0;
+
+    printf("Enter a C program:\n");
+
+    for (line = 0; line < 6; line++)
+    {
+        fgets(str, sizeof(str), stdin);
+
+        for (i = 0; str[i] != '\0'; i++)
+        {
+            if (str[i] == ';' || str[i] == ',' ||
+                str[i] == '(' || str[i] == ')' ||
+                str[i] == '{' || str[i] == '}' ||
+                str[i] == '[' || str[i] == ']' ||
+                str[i] == '#' || str[i] == '.')
+            {
+                printf("Special Symbol: %c\n", str[i]);
+                count++;
+            }
+        }
+    }
+
+    printf("\nTotal Special Symbols = %d\n", count);
+
+    return 0;
+}
