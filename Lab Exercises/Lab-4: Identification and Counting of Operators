@@ -1,0 +1,64 @@
+
+#include <stdio.h>
+
+int main()
+{
+    char str[200];
+    int i, line;
+    int arithmetic = 0, relational = 0, assignment = 0;
+
+    printf("Enter expressions:\n");
+
+    for (line = 0; line < 3; line++)
+    {
+        fgets(str, sizeof(str), stdin);
+
+        i = 0;
+
+        while (str[i] != '\0')
+        {
+            if (str[i] == '+' || str[i] == '-' ||
+                str[i] == '*' || str[i] == '/' || str[i] == '%')
+            {
+                printf("Arithmetic Operator: %c\n", str[i]);
+                arithmetic++;
+            }
+            else if (str[i] == '<' || str[i] == '>')
+            {
+                if (str[i+1] == '=')
+                {
+                    printf("Relational Operator: %c%c\n",
+                           str[i], str[i+1]);
+                    i++;
+                }
+                else
+                {
+                    printf("Relational Operator: %c\n", str[i]);
+                }
+                relational++;
+            }
+            else if (str[i] == '=')
+            {
+                if (str[i+1] == '=')
+                {
+                    printf("Relational Operator: ==\n");
+                    relational++;
+                    i++;
+                }
+                else
+                {
+                    printf("Assignment Operator: =\n");
+                    assignment++;
+                }
+            }
+
+            i++;
+        }
+    }
+
+    printf("\nTotal Arithmetic Operators = %d\n", arithmetic);
+    printf("Total Relational Operators = %d\n", relational);
+    printf("Total Assignment Operators = %d\n", assignment);
+
+    return 0;
+}
