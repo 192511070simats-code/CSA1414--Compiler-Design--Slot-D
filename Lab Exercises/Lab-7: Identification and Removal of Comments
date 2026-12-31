@@ -1,0 +1,54 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[200];
+    int line, i;
+    int single = 0, multi = 0;
+    int in_comment = 0;
+
+    printf("Enter a C program:\n");
+
+    for (line = 0; line < 9; line++)
+    {
+        fgets(str, sizeof(str), stdin);
+        i = 0;
+
+        while (str[i] != '\0')
+        {
+            if (in_comment)
+            {
+                if (str[i] == '*' && str[i+1] == '/')
+                {
+                    in_comment = 0;
+                    i += 2;
+                }
+                else
+                    i++;
+            }
+            else if (str[i] == '/' && str[i+1] == '/')
+            {
+                single++;
+                break;
+            }
+            else if (str[i] == '/' && str[i+1] == '*')
+            {
+                multi++;
+                in_comment = 1;
+                i += 2;
+            }
+            else
+            {
+                putchar(str[i]);
+                i++;
+            }
+        }
+    }
+
+    printf("\nSingle-line comments = %d\n", single);
+    printf("Multi-line comments = %d\n", multi);
+
+    return 0;
+}
